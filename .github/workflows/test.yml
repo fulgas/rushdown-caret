@@ -20,15 +20,10 @@ jobs:
     strategy:
       matrix:
         include:
-          # Stable on all platforms
+          # Pure-Rust text processing with no OS-specific code, so Ubuntu only.
           - os: ubuntu-latest
             rust-version: stable
             coverage: true
-          - os: macos-latest
-            rust-version: stable
-          - os: windows-latest
-            rust-version: stable
-          # Beta and MSRV only on Ubuntu
           - os: ubuntu-latest
             rust-version: beta
           - os: ubuntu-latest

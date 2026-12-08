@@ -4,14 +4,6 @@ contact_links:
     url: https://github.com/fulgas/rushdown-caret#readme
     about: Check the README for usage instructions and examples
 
-  - name: ❓ Ask a Question
-    url: https://github.com/fulgas/rushdown-caret/discussions/categories/q-a
-    about: Ask questions and get help from the community
-
-  - name: 💬 Discussions
-    url: https://github.com/fulgas/rushdown-caret/discussions
-    about: Share ideas, showcase usage, or discuss the project
-
   - name: 🔒 Security Vulnerability
     url: https://github.com/fulgas/rushdown-caret/security/advisories/new
     about: Report security vulnerabilities privately through GitHub Security Advisories

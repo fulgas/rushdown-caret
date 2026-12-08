@@ -1,12 +1,11 @@
 //! Carets for superscript `^text^` and insert `^^text^^`, after pymdownx.caret.
 //!
-//! Markdown has no superscript spelling, so a page that wants one has no way to
-//! ask for it. AsciiDoc writes `^text^`, and a neutral document model that
-//! carries a superscript node still needs the syntax that produces one.
+//! CommonMark and GFM have no spelling for superscript or insert; this adds the
+//! caret syntax pymdownx.caret uses.
 //!
 //! The delimiter rules are rushdown's, not invented here. A caret run may not
 //! open or close against a space, which is what keeps `^ not sup^` literal text
-//! rather than a span — the same rule AsciiDoc applies to its own carets.
+//! rather than a span.
 //!
 //! One caret is [`Superscript`], two are [`Insert`], three or more are literal.
 //! [`CaretOptions`] switches either off and sets `no_space`: superscript content
@@ -498,8 +497,7 @@ mod tests {
         assert!(html.contains("Energy is"), "got:\n{html}");
     }
 
-    /// A caret touching a space opens nothing. This is the extension's own rule
-    /// and the one AsciiDoc also applies, though for a different reason.
+    /// A caret touching a space opens nothing, by rushdown's delimiter rules.
     #[test]
     fn a_caret_against_a_space_stays_literal() {
         let html = render("About ^ not sup^ at all.\n");

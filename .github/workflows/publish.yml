@@ -1,0 +1,41 @@
+name: Publish
+
+# Runs after release.yml publishes a GitHub release. That release is created
+# with the GitHub App token; one made with GITHUB_TOKEN would not trigger this.
+on:
+  release:
+    types: [ published ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, for example v0.1.0
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish to crates.io
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+
+      # Skips a version already on crates.io, so a re-run is safe.
+      - name: Publish to crates.io
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 --locked | jq -r '.packages[0].version')
+          if curl -sfA "rushdown-caret-release" "https://crates.io/api/v1/crates/rushdown-caret/$version" > /dev/null; then
+            echo "rushdown-caret $version is already on crates.io"
+          else
+            cargo publish --locked
+          fi
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}

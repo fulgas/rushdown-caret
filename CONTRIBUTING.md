@@ -66,8 +66,10 @@ Releases are automated with [release-plz](https://release-plz.dev/):
 
 1. Every push to `main` opens or updates a release pull request with the version
    bump and CHANGELOG entries.
-2. Merging that pull request tags the release, creates the GitHub release and
-   publishes the crate to crates.io.
+2. Merging that pull request creates the git tag and the GitHub release
+   (`release.yml`). Versions are read from git tags.
+3. Publishing that GitHub release triggers `publish.yml`, which publishes the
+   crate to crates.io. It can also be run by hand for a tag.
 
 ## Questions
 

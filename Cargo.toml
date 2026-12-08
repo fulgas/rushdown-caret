@@ -12,6 +12,3 @@ categories = ["text-processing", "parser-implementations"]
 
 [dependencies]
 rushdown = "0.19"
-
-# Its own workspace root, so cargo never looks past this directory for one.
-[workspace]

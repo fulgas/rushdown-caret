@@ -1,6 +1,6 @@
 [package]
 name = "rushdown-caret"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.87"
 description = "Carets for superscript `^text^` and insert `^^text^^` as a rushdown inline extension."
